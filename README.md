@@ -1,524 +1,105 @@
-# 🏋️ Academia Pro Saúde
+# Academia Pro Saúde
 
-Site institucional oficial da **Academia Pro Saúde**, desenvolvido para apresentar a estrutura da academia, modalidades, planos, profissionais, diferenciais e canais de contato.
+Site institucional responsivo da **Academia Pro Saúde**, desenvolvido em React + Vite, com foco em apresentar a estrutura, modalidades, planos, profissionais e diferenciais da academia, além de facilitar o contato e a conversão de novos alunos.
 
-O projeto foi desenvolvido com foco em **performance, responsividade, acessibilidade, organização de código e conversão**, proporcionando uma experiência profissional em desktop, tablet e dispositivos móveis.
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 
----
+> Site institucional em desenvolvimento / preparação para produção. O conteúdo comercial (endereço, telefone, WhatsApp, preços, personais, fotos e depoimentos) ainda precisa ser substituído pelos dados oficiais da academia antes da publicação — nenhum dado fictício deve ser publicado como se fosse informação oficial.
 
-## 📋 Sobre o projeto
+## O que o projeto faz
 
-A aplicação apresenta uma experiência institucional completa para uma academia física, com identidade visual baseada na marca **Academia Pro Saúde**.
+- Hero institucional e apresentação da academia.
+- Seções de modalidades, planos e preços, Personal Trainers, galeria de fotos, diferenciais e depoimentos.
+- CTA de conversão e seção de contato, com integração com WhatsApp (links centralizados em `src/data/contact.js`).
+- Galeria com visualização ampliada por modal (componente `Modal`).
+- Menu responsivo (mobile-first) e layout adaptado para smartphones, tablets, notebooks e desktops.
+- SEO básico: `title`, `meta description`, Open Graph, HTML semântico e textos alternativos.
+- Acessibilidade: contraste, foco visível, navegação por teclado, `aria-label` e suporte a redução de movimento.
 
-O projeto possui:
+## Identidade visual
 
-* Hero institucional;
-* Apresentação da academia;
-* Modalidades de treino;
-* Planos e preços;
-* Personal Trainers;
-* Galeria de fotos;
-* Diferenciais;
-* Depoimentos;
-* CTA de conversão;
-* Informações de contato;
-* Integração com WhatsApp;
-* Mapa/localização;
-* Redes sociais;
-* Menu responsivo;
-* Lightbox para imagens;
-* SEO básico;
-* Layout responsivo.
+Paleta baseada no logotipo da Academia Pro Saúde:
 
-O objetivo principal é conduzir o visitante de forma simples:
-
-**Visita → Conhecimento → Contato → Visita à academia → Matrícula**
-
----
-
-## 🎨 Identidade visual
-
-A interface utiliza como referência principal o logotipo da Academia Pro Saúde.
-
-### Paleta
-
-| Cor            | Hexadecimal | Uso                  |
-| -------------- | ----------- | -------------------- |
-| Preto          | `#11110F`   | Fundo principal      |
-| Preto profundo | `#050505`   | Seções e contraste   |
-| Branco         | `#FFFFFF`   | Textos               |
-| Cinza          | `#D0D0D0`   | Textos secundários   |
-| Cinza escuro   | `#2A2A2A`   | Bordas e elementos   |
-| Vermelho       | `#D71920`   | CTAs e destaques     |
+| Cor            | Hexadecimal | Uso                |
+| -------------- | ----------- | ------------------ |
+| Preto          | `#11110F`   | Fundo principal    |
+| Preto profundo | `#050505`   | Seções e contraste |
+| Branco         | `#FFFFFF`   | Textos             |
+| Cinza          | `#D0D0D0`   | Textos secundários |
+| Cinza escuro   | `#2A2A2A`   | Bordas e elementos |
+| Vermelho       | `#D71920`   | CTAs e destaques   |
 | Laranja        | `#F28C18`   | Detalhes secundários |
 
-A direção visual prioriza:
-
-* alto contraste;
-* fotografia esportiva;
-* tipografia forte;
-* composição editorial;
-* estética de academia real;
-* navegação simples;
-* foco em conversão.
-
----
-
-## 🚀 Tecnologias
-
-* **React**
-* **Vite**
-* **JavaScript**
-* **HTML5**
-* **CSS3**
-* **CSS Custom Properties**
-* **JavaScript ES Modules**
-
-O projeto utiliza React para a construção baseada em componentes e Vite como ferramenta de desenvolvimento e build. O Vite fornece servidor de desenvolvimento com HMR e gera o bundle otimizado para produção.
-
-Documentação:
-
-* [React — documentação oficial](https://react.dev/?utm_source=chatgpt.com)
-* [Vite — documentação oficial](https://vite.dev/?utm_source=chatgpt.com)
-
----
-
-## 📁 Estrutura do projeto
-
-```text
-src/
-├── assets/
-│   ├── images/
-│   └── logo/
-│
-├── components/
-│   ├── Header/
-│   ├── Footer/
-│   ├── Button/
-│   ├── SectionTitle/
-│   ├── PlanCard/
-│   ├── PersonalCard/
-│   ├── TestimonialCard/
-│   ├── Gallery/
-│   └── Lightbox/
-│
-├── data/
-│   ├── plans.js
-│   ├── personals.js
-│   ├── testimonials.js
-│   ├── modalities.js
-│   ├── statistics.js
-│   └── contact.js
-│
-├── sections/
-│   ├── Hero/
-│   ├── About/
-│   ├── Modalities/
-│   ├── Plans/
-│   ├── PersonalTrainers/
-│   ├── Gallery/
-│   ├── Differentials/
-│   ├── Testimonials/
-│   ├── CTA/
-│   └── Contact/
-│
-├── utils/
-│   └── whatsapp.js
-│
-├── styles/
-│   ├── globals.css
-│   └── variables.css
-│
-├── App.jsx
-└── main.jsx
-```
-
----
-
-## 🧩 Arquitetura
-
-A aplicação utiliza uma arquitetura baseada em componentes.
-
-Informações de negócio ficam separadas da interface para facilitar futuras alterações.
-
-Por exemplo:
-
-```javascript
-const plans = [
-  {
-    id: "monthly",
-    name: "Plano Mensal",
-    price: "XX,XX",
-    period: "/mês",
-    recommended: false,
-    benefits: [
-      "Acesso à musculação",
-      "Área cardio",
-      "Avaliação inicial",
-      "Horários flexíveis"
-    ]
-  }
-];
-```
-
-Os componentes recebem os dados através de propriedades:
-
-```jsx
-{plans.map((plan) => (
-  <PlanCard
-    key={plan.id}
-    {...plan}
-  />
-))}
-```
-
-Essa abordagem evita duplicação e facilita a manutenção do conteúdo.
-
----
-
-## ⚙️ Configuração de conteúdo
-
-As informações que podem mudar com frequência ficam centralizadas no diretório:
-
-```text
-src/data/
-```
-
-### Planos
-
-```text
-src/data/plans.js
-```
-
-Utilizado para configurar:
-
-* nome;
-* preço;
-* período;
-* benefícios;
-* plano recomendado.
-
-### Personal Trainers
-
-```text
-src/data/personals.js
-```
-
-Utilizado para configurar:
-
-* nome;
-* especialidade;
-* descrição;
-* Instagram;
-* WhatsApp;
-* imagem.
-
-### Modalidades
-
-```text
-src/data/modalities.js
-```
-
-Utilizado para configurar as modalidades oferecidas.
-
-### Depoimentos
-
-```text
-src/data/testimonials.js
-```
-
-Utilizado para configurar os depoimentos exibidos no site.
-
-### Estatísticas
-
-```text
-src/data/statistics.js
-```
-
-Utilizado para configurar os indicadores da academia.
-
-### Contato
-
-```text
-src/data/contact.js
-```
-
-Centraliza:
-
-* endereço;
-* telefone;
-* WhatsApp;
-* Instagram;
-* horários de funcionamento.
-
----
-
-## 📱 Responsividade
-
-O site foi desenvolvido com abordagem **mobile-first**.
-
-São considerados os seguintes dispositivos:
-
-* smartphones;
-* tablets;
-* notebooks;
-* desktops.
-
-No mobile, o projeto adapta:
-
-* navegação;
-* header;
-* menu;
-* grids;
-* planos;
-* galeria;
-* tipografia;
-* botões;
-* informações de contato.
-
-O objetivo é manter a experiência consistente independentemente do tamanho da tela.
-
----
-
-## 📸 Galeria
-
-A galeria apresenta imagens da estrutura da academia através de um grid responsivo.
-
-Ao selecionar uma imagem, ela pode ser visualizada em tamanho ampliado através do **Lightbox**.
-
-O componente suporta:
-
-* abertura da imagem;
-* fechamento;
-* navegação;
-* interação por teclado;
-* responsividade.
-
----
-
-## 💬 WhatsApp
-
-Os links de WhatsApp são centralizados para evitar números espalhados pelo código.
-
-Exemplo:
-
-```javascript
-const whatsapp = {
-  number: "",
-  defaultMessage:
-    "Olá! Gostaria de conhecer a Academia Pro Saúde e saber mais sobre os planos."
-};
-```
-
-O número oficial deve ser configurado antes da publicação.
-
----
-
-## 🔍 SEO
-
-O projeto possui estrutura preparada para SEO básico.
-
-Inclui:
-
-* `title`;
-* `meta description`;
-* Open Graph;
-* favicon;
-* HTML semântico;
-* hierarquia de headings;
-* textos alternativos nas imagens;
-* links semânticos.
-
-### Title
-
-```text
-Academia Pro Saúde | Treino, Saúde e Resultado
-```
-
-### Description
-
-```text
-Academia Pro Saúde — estrutura completa, profissionais qualificados e treinamento para você alcançar seus objetivos.
-```
-
----
-
-## ♿ Acessibilidade
-
-Foram consideradas boas práticas de acessibilidade, incluindo:
-
-* contraste adequado;
-* textos alternativos;
-* elementos semânticos;
-* foco visível;
-* navegação por teclado;
-* `aria-label` quando necessário;
-* botões semanticamente corretos;
-* menu mobile acessível;
-* suporte a redução de movimento.
-
----
-
-## ⚡ Performance
-
-O projeto prioriza:
-
-* componentes leves;
-* CSS organizado;
-* carregamento otimizado de imagens;
-* lazy loading quando apropriado;
-* poucas dependências;
-* ausência de bibliotecas pesadas sem necessidade;
-* build otimizado para produção.
-
-O processo de build do Vite gera os arquivos estáticos destinados à publicação em serviços de hospedagem.
-
----
-
-# 🛠️ Instalação
+## Tecnologias
+
+- **Front-end:** React 18.2, React DOM 18.2, `react-icons` 4.12
+- **Build/Dev:** Vite 5 (`@vitejs/plugin-react` 4.2)
+- **Linguagem:** JavaScript (ES Modules)
+- **Estilo:** CSS3 com CSS Modules por componente/seção (`*.module.css`)
+- **Fonte:** Inter (Google Fonts, carregada em `index.html`)
 
 ## Pré-requisitos
 
-Recomenda-se utilizar uma versão atual do Node.js compatível com a versão do Vite utilizada no projeto.
+- [Node.js](https://nodejs.org/) (versão atual, compatível com o Vite 5) e [npm](https://www.npmjs.com/) (vem com o Node.js)
 
-Para versões atuais do Vite, consulte a documentação oficial para verificar os requisitos de Node.js.
+## Como rodar
 
-Verifique as versões instaladas:
-
-```bash
-node --version
-npm --version
-```
-
----
-
-## 📦 Instalar dependências
-
-Clone o projeto e entre no diretório:
+### 1. Clonar o repositório
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
-cd <NOME_DO_PROJETO>
+git clone https://github.com/Benevanio/acad_ps.git
+cd acad_ps
 ```
 
-Instale as dependências:
+### 2. Instalar as dependências
 
 ```bash
 npm install
 ```
 
----
-
-## 💻 Desenvolvimento
-
-Execute o servidor de desenvolvimento:
+### 3. Rodar em desenvolvimento
 
 ```bash
 npm run dev
 ```
 
-O Vite disponibilizará a aplicação localmente, normalmente em:
+O Vite abre a aplicação em `http://localhost:3000` — a porta está fixada em `3000` no `vite.config.js` (com abertura automática do navegador).
 
-```text
-http://localhost:5173
-```
-
-A porta pode variar conforme a configuração do projeto.
-
----
-
-## 🏗️ Build de produção
-
-Para gerar a versão de produção:
+### 4. Gerar o build de produção
 
 ```bash
 npm run build
 ```
 
-O resultado será criado no diretório:
+O resultado é criado no diretório `dist/`, com os arquivos estáticos prontos para publicação em qualquer hospedagem de frontend estático.
 
-```text
-dist/
-```
-
-O comando `vite build` gera os arquivos estáticos otimizados para publicação.
-
----
-
-## 🔎 Preview da produção
-
-Depois do build:
+### 5. Pré-visualizar o build de produção
 
 ```bash
 npm run preview
 ```
 
-Isso permite validar localmente o resultado gerado para produção.
+## Configuração de conteúdo
 
----
+As informações que mudam com frequência ficam centralizadas em `src/data/` — não é preciso mexer nos componentes para atualizar o conteúdo:
 
-# 📝 Configuração antes da publicação
+| Arquivo | O que configura |
+| ------- | --------------- |
+| `src/data/plans.js` | Planos: nome, preço, período, benefícios, plano recomendado |
+| `src/data/personals.js` | Personal Trainers: nome, especialidade, descrição, Instagram, WhatsApp, imagem |
+| `src/data/modalities.js` | Modalidades oferecidas |
+| `src/data/testimonials.js` | Depoimentos exibidos no site |
+| `src/data/differentials.js` | Diferenciais da academia |
+| `src/data/gallery.js` | Imagens da galeria |
+| `src/data/contact.js` | Endereço, telefone, WhatsApp, Instagram e horários de funcionamento |
 
-Antes de colocar o site em produção, substituir os placeholders pelos dados oficiais da academia.
+> ⚠️ **Antes de publicar, substitua os placeholders pelos dados oficiais:** endereço, telefone, WhatsApp, Instagram, horários, preços dos planos, nomes dos personais, fotos oficiais, depoimentos reais, link do mapa, logo e favicon. O número de WhatsApp, por exemplo, está vazio no código e precisa ser configurado.
 
-### Dados obrigatórios
-
-* [ ] Endereço oficial;
-* [ ] Telefone;
-* [ ] WhatsApp;
-* [ ] Instagram;
-* [ ] Horários;
-* [ ] Preços dos planos;
-* [ ] Nome dos Personal Trainers;
-* [ ] Fotos oficiais;
-* [ ] Depoimentos reais;
-* [ ] Link do mapa;
-* [ ] Logo oficial;
-* [ ] Favicon.
-
-**Nenhum dado fictício deve ser publicado como se fosse informação oficial da Academia Pro Saúde.**
-
----
-
-# 🖼️ Assets
-
-As imagens e recursos visuais devem ser organizados em:
-
-```text
-src/assets/images/
-src/assets/logo/
-```
-
-Recomenda-se utilizar:
-
-* WebP para fotografias;
-* SVG para logos e ícones vetoriais;
-* imagens dimensionadas de acordo com seu uso;
-* nomes de arquivos descritivos.
-
-Exemplo:
-
-```text
-src/assets/
-├── images/
-│   ├── hero-academia.webp
-│   ├── musculacao.webp
-│   ├── cardio.webp
-│   ├── funcional.webp
-│   └── recepcao.webp
-│
-└── logo/
-    ├── logo.svg
-    └── favicon.svg
-```
-
----
-
-# 🔄 Fluxo de atualização
-
-Para alterar o conteúdo comercial, não é necessário modificar os componentes.
-
-Exemplo:
+Exemplo do fluxo de atualização:
 
 ```text
 Alterar preço
@@ -530,43 +111,51 @@ PlanCard
 Site atualizado
 ```
 
-O mesmo conceito se aplica a:
+## Estrutura
 
 ```text
-Personais
-Modalidades
-Depoimentos
-Contato
-Horários
-Estatísticas
+acad_ps/
+├── index.html               # HTML base (pt-BR, title, meta description, Open Graph, fonte Inter)
+├── vite.config.js           # Vite: plugin React, servidor na porta 3000, build em dist/
+├── package.json             # Dependências e scripts (dev, build, preview)
+├── eslint.config.js
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+└── src/
+    ├── main.jsx             # Entrada da aplicação React
+    ├── App.jsx
+    ├── images/
+    │   └── logo.png         # Logo da academia
+    ├── components/
+    │   ├── Header/
+    │   ├── Footer/
+    │   ├── Modal/           # Modal usado pela galeria
+    │   └── PlanCard/
+    ├── data/                # Conteúdo editável (planos, personais, modalidades, etc.)
+    │   ├── plans.js
+    │   ├── personals.js
+    │   ├── modalities.js
+    │   ├── testimonials.js
+    │   ├── differentials.js
+    │   ├── gallery.js
+    │   └── contact.js
+    ├── sections/            # Seções da página (cada uma com .jsx + .module.css)
+    │   ├── Hero/
+    │   ├── About/
+    │   ├── Modalities/
+    │   ├── Plans/
+    │   ├── PersonalTrainers/
+    │   ├── Gallery/
+    │   ├── Differentials/
+    │   ├── Testimonials/
+    │   ├── CTA/
+    │   └── Contact/
+    ├── styles/
+    │   └── globals.css
 ```
 
----
-
-# 🚀 Deploy
-
-Por ser uma aplicação React/Vite que gera arquivos estáticos, o projeto pode ser publicado em serviços compatíveis com hospedagem de aplicações frontend estáticas.
-
-Fluxo básico:
-
-```bash
-npm install
-npm run build
-```
-
-Depois, publicar o conteúdo de:
-
-```text
-dist/
-```
-
-A configuração específica depende do serviço de hospedagem escolhido.
-
----
-
-# 🧪 Validação antes do deploy
-
-Executar:
+## Validação antes do deploy
 
 ```bash
 npm install
@@ -574,38 +163,30 @@ npm run build
 npm run preview
 ```
 
-Depois validar:
+Depois, valide: site abrindo corretamente, sem erros no console, menus desktop e mobile funcionando, todos os links funcionando, WhatsApp e Instagram configurados, mapa configurado, planos corretos, imagens carregando, modal da galeria funcionando, layout mobile e desktop corretos, SEO e favicon configurados e informações oficiais substituídas.
 
-* [ ] Site abre corretamente;
-* [ ] Nenhum erro no console;
-* [ ] Menu desktop funcionando;
-* [ ] Menu mobile funcionando;
-* [ ] Todos os links funcionando;
-* [ ] WhatsApp funcionando;
-* [ ] Instagram configurado;
-* [ ] Mapa configurado;
-* [ ] Planos corretos;
-* [ ] Imagens carregando;
-* [ ] Lightbox funcionando;
-* [ ] Layout mobile correto;
-* [ ] Layout desktop correto;
-* [ ] SEO configurado;
-* [ ] Favicon configurado;
-* [ ] Informações oficiais substituídas;
-* [ ] Build de produção concluído sem erros.
+## Divergências encontradas no README original
 
----
+- **Porta do servidor de desenvolvimento:** o README original dizia `http://localhost:5173`, mas o `vite.config.js` fixa a porta em `3000` — a porta correta é **3000**.
+- **Estrutura de pastas:** o README original descrevia `src/assets/images/`, `src/assets/logo/`, `src/components/Button/`, `SectionTitle/`, `TestimonialCard/`, `Lightbox/`, `src/data/statistics.js`, `src/styles/variables.css` e `src/utils/whatsapp.js` — nenhum deles existe no repositório. A estrutura real usa `src/images/logo.png`, um componente `Modal` (em vez de `Lightbox`) e os arquivos de dados `differentials.js` e `gallery.js` (não há `statistics.js`).
+- **Imagem Open Graph:** o `index.html` referencia `/og-image.png`, mas esse arquivo não existe em `public/` — a imagem precisa ser criada antes da publicação.
+- **Favicon:** o `index.html` aponta o favicon para `/src/images/logo.png`, embora exista um `public/favicon.svg` — vale alinhar os dois.
+- **Licença:** não há arquivo `LICENSE` no repositório, por isso este README não inclui seção de licença. Os direitos sobre identidade visual, logotipo, fotografias e textos institucionais pertencem à Academia Pro Saúde e aos respectivos titulares.
 
-# 📌 Status
+## Como contribuir
 
-**Em desenvolvimento / preparação para produção.**
+1. Faça um fork do repositório.
+2. Crie uma branch para a sua mudança (`git checkout -b minha-mudanca`).
+3. Faça commit das alterações (`git commit -m "Descreva a mudança"`).
+4. Envie para o seu fork (`git push origin minha-mudanca`) e abra um Pull Request.
 
-O projeto está estruturado para receber os dados oficiais da Academia Pro Saúde antes da publicação.
+Sugestões bem-vindas: criar a imagem Open Graph, alinhar o favicon, preencher os dados oficiais da academia e adicionar testes.
 
----
+## Autor
 
-# 📄 Licença
+- [Benevanio Santos](https://github.com/Benevanio) — [LinkedIn](https://www.linkedin.com/in/bene-tesla/) · [Portfólio](https://bene-teslav1.vercel.app/) · [Instagram](https://www.instagram.com/bene_tesla/)
 
-Projeto desenvolvido para a **Academia Pro Saúde**.
+## Referências
 
-Os direitos sobre identidade visual, logotipo, fotografias, textos institucionais e demais materiais fornecidos pela academia permanecem pertencentes aos respectivos titulares.
+- [React](https://react.dev/)
+- [Vite](https://vite.dev/)
